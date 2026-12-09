@@ -1,3 +1,0 @@
-- [ ] Add persistent CSV/XLSX table, import, validation, and load-to-inventory flow.
-- [ ] Add shared rule-based assistant with inventory answers, table actions, and guided row creation.
-- [ ] Fix existing type errors, add focused tests, and verify core flows in the preview.
