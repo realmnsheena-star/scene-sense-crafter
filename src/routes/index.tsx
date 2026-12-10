@@ -506,7 +506,7 @@ function ForecastView({ products, sales }: { products: Product[]; sales: Sale[] 
   }), [productId, sales]);
   const forecastData = useMemo(() => {
     let stock = selected?.stock ?? 0;
-    const rows = [...history];
+    const rows: Array<{ label: string; actual: number | null; forecast: number | null; period: string }> = [...history];
     let stockoutDay: number | null = null;
     let totalForecast = 0;
     for (let offset = 1; offset <= 14; offset += 1) {
@@ -712,7 +712,7 @@ function Index() {
         </main>
       </div>
 
-      <Dialog open={productDialog !== null} onOpenChange={(open) => { if (!open) { setProductDialog(null); setEditingProduct(null); } }}><DialogContent><ProductForm key={`${productDialog}-${editingProduct?.id ?? "new"}`} initial={editingProduct ?? undefined} title={productDialog === "edit" ? "Edit product" : "Add product"} actionLabel={productDialog === "edit" ? "Save changes" : "Add product"} onSubmit={saveProduct} /></DialogContent></Dialog>
+      <Dialog open={productDialog !== null} onOpenChange={(open) => { if (!open) { setProductDialog(null); setEditingProduct(null); } }}><DialogContent><ProductForm key={`${productDialog}-${editingProduct?.id ?? "new"}`} {...(editingProduct ? { initial: editingProduct } : {})} title={productDialog === "edit" ? "Edit product" : "Add product"} actionLabel={productDialog === "edit" ? "Save changes" : "Add product"} onSubmit={saveProduct} /></DialogContent></Dialog>
       <Dialog open={productToDelete !== null} onOpenChange={(open) => { if (!open) setProductToDelete(null); }}><DialogContent><DialogHeader><DialogTitle>Delete product?</DialogTitle><DialogDescription>{productToDelete ? `“${productToDelete.name}” will be removed from your inventory. Its saved sales history will remain.` : "This product will be removed from your inventory."}</DialogDescription></DialogHeader><DialogFooter><Button variant="outline" onClick={() => setProductToDelete(null)}>Cancel</Button><Button variant="destructive" onClick={() => { if (!productToDelete) return; setData((current) => ({ ...current, products: current.products.filter((product) => product.id !== productToDelete.id) })); toast.success("Product deleted."); setProductToDelete(null); }}>Delete product</Button></DialogFooter></DialogContent></Dialog>
       <Dialog open={stockProduct !== null} onOpenChange={(open) => { if (!open) { setStockProduct(null); setStockQuantity(""); } }}><DialogContent><form onSubmit={addStock} className="space-y-4"><DialogHeader><DialogTitle>Add incoming stock</DialogTitle><DialogDescription>{stockProduct ? `${stockProduct.name} · ${stockProduct.stock} units currently on hand` : "Record newly arrived goods."}</DialogDescription></DialogHeader><div className="space-y-1.5"><Label htmlFor="incoming-quantity">Units received</Label><Input id="incoming-quantity" type="number" min="1" step="1" value={stockQuantity} onChange={(event) => setStockQuantity(event.target.value)} placeholder="Enter quantity" required /></div><DialogFooter><Button type="submit"><PackagePlus /> Add to stock</Button></DialogFooter></form></DialogContent></Dialog>
       <span className="sr-only">{ready ? "Demo data is ready" : "Loading demo data"}</span>
